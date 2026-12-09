@@ -6,7 +6,7 @@ import { createMoraq } from '../../src/index.js'
 describe.skipIf(!process.env.GEMINI_API_KEY)('gemini smoke', () => {
   const model = `gemini/${process.env.MORAQ_SMOKE_GEMINI_MODEL ?? 'gemini-flash-lite-latest'}`
   // Built per test: vitest runs this describe body even when skipped, and a missing key throws.
-  const client = () => createMoraq({ providers: { gemini: {} } })
+  const client = () => createMoraq({ providers: { gemini: {} }, timeoutMs: 25_000 })
   const messages = [{ role: 'user' as const, content: 'Say hi in one word.' }]
 
   it('gets a reply', async () => {

@@ -6,7 +6,7 @@ import { createMoraq } from '../../src/index.js'
 describe.skipIf(!process.env.GROQ_API_KEY)('groq smoke (OpenAI adapter)', () => {
   const model = `groq/${process.env.MORAQ_SMOKE_GROQ_MODEL ?? 'openai/gpt-oss-20b'}`
   // Built per test: vitest runs this describe body even when skipped, and a missing key throws.
-  const client = () => createMoraq({ providers: { groq: {} } })
+  const client = () => createMoraq({ providers: { groq: {} }, timeoutMs: 25_000 })
   const messages = [{ role: 'user' as const, content: 'Say hi in one word.' }]
 
   it('gets a reply', async () => {
@@ -35,6 +35,7 @@ describe.skipIf(!process.env.GROQ_API_KEY)('groq smoke (OpenAI adapter)', () => 
   it('falls back from a model that does not exist to one that does', async () => {
     const ai = createMoraq({
       providers: { groq: {} },
+      timeoutMs: 25_000,
       routes: {
         chat: [
           { provider: 'groq', model: 'moraq-no-such-model' },

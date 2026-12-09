@@ -19,10 +19,14 @@ const config: ViteUserConfig = defineConfig({
       },
       {
         // Real provider calls. Each suite skips itself when its API key is missing.
+        // Smoke clients use a 25 s per-attempt timeout (3 attempts + backoff <= 91 s), so 100 s
+        // lets moraq finish its own retries before Vitest aborts. `retry: 1` covers mid-stream
+        // stalls after the first chunk, where moraq intentionally does not retry.
         test: {
           name: 'smoke',
           include: ['test/smoke/**/*.test.ts'],
-          testTimeout: 60_000,
+          testTimeout: 100_000,
+          retry: 1,
         },
       },
     ],
